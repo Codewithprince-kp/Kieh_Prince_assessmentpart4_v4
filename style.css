@@ -1,0 +1,143 @@
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #222;
+    background-color: #f4f7f4;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background-color: #174d36;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header img {
+    max-width: 150px;
+    height: auto;
+}
+
+.site-title {
+    margin: 0;
+    font-size: 2rem;
+    text-align: center;
+    color: white;
+}
+
+/* Main content */
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+/* Hero section */
+.hero {
+    min-height: 350px;
+    padding: 60px 20px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.4),
+            rgba(0, 0, 0, 0.4)
+        ),
+        url("./desktop.jpeg") center / cover no-repeat;
+    border-radius: 12px;
+}
+
+.hero h2 {
+    margin: 0;
+    font-size: 2.5rem;
+    color: white;
+}
+
+/* Contact form */
+#trailForm {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 24px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+#trailForm label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+#trailForm input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+#trailForm button {
+    margin-top: 18px;
+    padding: 12px 22px;
+    background: #174d36;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#trailForm button:hover {
+    background: #236b4b;
+}
+
+/* Video */
+iframe {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    margin: 30px auto;
+    border: 0;
+}
+
+/* Footer */
+footer {
+    padding: 20px;
+    text-align: center;
+    background: #174d36;
+    color: white;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    main {
+        width: 94%;
+    }
+
+    .hero {
+        min-height: 250px;
+        padding: 40px 16px;
+    }
+
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+
+    #trailForm {
+        padding: 16px;
+    }
+}

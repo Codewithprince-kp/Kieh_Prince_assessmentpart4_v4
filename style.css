@@ -1,143 +1,530 @@
-/* General page styling */
+:root {
+    --green: #245b3c;
+    --dark-green: #173d2a;
+    --light-green: #edf4ed;
+    --text: #26352b;
+    --muted: #69766d;
+    --border: #dce5dd;
+    --shadow: 0 8px 28px rgba(25, 55, 35, 0.09);
+}
+
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-    color: #222;
-    background-color: #f4f7f4;
-    line-height: 1.6;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    line-height: 1.7;
 }
 
-/* Header */
-header {
-    background-color: #174d36;
-    color: white;
-    padding: 20px;
-    text-align: center;
+section {
+    scroll-margin-top: 75px;
 }
 
-header img {
-    max-width: 150px;
-    height: auto;
+/* Navigation */
+.navbar {
+    background: var(--dark-green);
+    padding: 16px 0;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
 }
 
-.site-title {
-    margin: 0;
-    font-size: 2rem;
-    text-align: center;
-    color: white;
+.navbar-brand {
+    font-size: 1.2rem;
 }
 
-/* Main content */
-main {
-    width: 90%;
-    max-width: 1100px;
-    margin: 30px auto;
+.brand-icon {
+    margin-right: 5px;
 }
 
-/* Hero section */
+.navbar-nav {
+    gap: 10px;
+}
+
+.navbar .nav-link {
+    color: #e1ebe3;
+    transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #a9d6b6;
+}
+
+/* Hero */
 .hero {
-    min-height: 350px;
-    padding: 60px 20px;
-    margin-bottom: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+    min-height: 570px;
     color: white;
     background:
-        linear-gradient(
-            rgba(0, 0, 0, 0.4),
-            rgba(0, 0, 0, 0.4)
-        ),
-        url("./desktop.jpeg") center / cover no-repeat;
-    border-radius: 12px;
+        linear-gradient(rgba(10, 35, 25, 0.55), rgba(10, 35, 25, 0.72)),
+        url("https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1800&q=85")
+        center / cover no-repeat;
 }
 
-.hero h2 {
-    margin: 0;
-    font-size: 2.5rem;
-    color: white;
+.hero-overlay {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px;
 }
 
-/* Contact form */
-#trailForm {
-    max-width: 500px;
-    margin: 30px auto;
-    padding: 24px;
+.hero-content {
+    max-width: 900px;
+}
+
+.hero-label,
+.section-label {
+    display: block;
+    color: #6c9e78;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero-label {
+    color: #c6e4ce;
+}
+
+.hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    font-size: 1.15rem;
+}
+
+.btn-success {
+    background: var(--green);
+    border-color: var(--green);
+    padding: 11px 24px;
+    border-radius: 7px;
+}
+
+.btn-success:hover {
+    background: var(--dark-green);
+    border-color: var(--dark-green);
+}
+
+/* Welcome */
+.welcome-section {
+    padding: 75px 20px 55px;
+}
+
+.welcome-section h2,
+.section-heading h2 {
+    color: var(--dark-green);
+    font-weight: 800;
+    font-size: 2.1rem;
+    margin-bottom: 15px;
+}
+
+.welcome-section p {
+    max-width: 720px;
+    margin: 0 auto;
+    color: var(--muted);
+}
+
+/* General headings */
+.section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 38px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* Trails */
+.trails-section {
+    padding-top: 45px;
+    padding-bottom: 85px;
+}
+
+.trail-card {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.trail-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 32px rgba(25, 55, 35, 0.15);
+}
+
+.trail-card img {
+    height: 235px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.trail-card .card-body {
+    padding: 25px;
+}
+
+.trail-card h3 {
+    color: var(--dark-green);
+    font-size: 1.35rem;
+    font-weight: 750;
+    margin: 12px 0;
+}
+
+.trail-card p {
+    color: var(--muted);
+    min-height: 100px;
+}
+
+.trail-tag {
+    color: var(--green);
+    background: var(--light-green);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* About */
+.about-section {
+    background: var(--light-green);
+    padding: 75px 20px;
+}
+
+.about-section h2 {
+    color: var(--dark-green);
+    font-weight: 800;
+    font-size: 2.1rem;
+}
+
+.about-section p {
+    max-width: 760px;
+    margin: 18px auto 25px;
+    color: var(--muted);
+}
+
+/* Enquiry */
+.enquiry-section {
+    background: #f7f9f7;
+    padding: 80px 15px;
+}
+
+.enquiry-card {
+    max-width: 800px;
+    margin: auto;
+    padding: 40px;
     background: white;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
 }
 
-#trailForm label {
+.enquiry-card .section-heading {
+    margin-bottom: 30px;
+}
+
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+legend {
+    color: var(--green);
+    font-weight: 750;
+    padding: 0 8px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
     display: block;
-    margin-top: 12px;
-    font-weight: bold;
+    font-weight: 650;
+    margin-bottom: 8px;
 }
 
-#trailForm input {
+.form-group input,
+.form-group select,
+.form-group textarea {
     width: 100%;
-    padding: 12px;
+    padding: 13px 15px;
+    border: 1px solid #cbd6cd;
+    border-radius: 8px;
+    font: inherit;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid var(--green);
+    border-color: var(--green);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.error {
+    display: block;
+    color: #b42318;
+    font-size: 0.9rem;
     margin-top: 5px;
-    border: 1px solid #aaa;
-    border-radius: 5px;
-    font-size: 1rem;
 }
 
-#trailForm button {
-    margin-top: 18px;
-    padding: 12px 22px;
-    background: #174d36;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-#trailForm button:hover {
-    background: #236b4b;
-}
-
-/* Video */
-iframe {
+#message-count {
     display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+#form-status {
+    font-weight: 650;
+    margin-top: 12px;
+}
+
+#form-status.success {
+    color: var(--green);
+}
+
+#form-status.failure {
+    color: #b42318;
+}
+
+.submit-button {
     width: 100%;
-    max-width: 600px;
+}
+
+/* Map */
+.map-section {
+    background: var(--light-green);
+    padding: 80px 15px;
+}
+
+.map-card,
+.weather-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+.map-card h3,
+.weather-card h3 {
+    color: var(--dark-green);
+    font-size: 1.3rem;
+    font-weight: 750;
+    margin-bottom: 18px;
+}
+
+#trail-map {
+    width: 100%;
+    height: 440px;
+    border-radius: 12px;
+    z-index: 1;
+}
+
+.map-note {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin: 15px 0 0;
+}
+
+#weather-info {
+    color: var(--muted);
+    background: var(--light-green);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 0;
+}
+
+/* FAQ */
+.faq-section {
+    padding: 80px 15px;
+}
+
+.faq-item {
+    max-width: 850px;
+    margin: 0 auto 22px;
+    padding: 22px 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: white;
+}
+
+.faq-item h3 {
+    color: var(--green);
+    font-size: 1.2rem;
+    font-weight: 750;
+}
+
+.faq-item p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+/* FAQ YouTube video */
+.faq-video-section {
+    max-width: 850px;
+    margin: 35px auto 0;
+}
+
+.faq-video-section h3 {
+    text-align: center;
+    color: var(--dark-green);
+    font-size: 1.4rem;
+    font-weight: 750;
+    margin-bottom: 18px;
+}
+
+.faq-video-wrapper {
+    width: 100%;
     aspect-ratio: 16 / 9;
-    height: auto;
-    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    background: #000;
+}
+
+.faq-video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
     border: 0;
 }
 
 /* Footer */
 footer {
-    padding: 20px;
-    text-align: center;
-    background: #174d36;
+    background: var(--dark-green);
     color: white;
+    padding: 35px 15px 20px;
 }
 
-/* Responsive layout */
-@media (max-width: 600px) {
-    main {
-        width: 94%;
+footer h3 {
+    font-size: 1.35rem;
+    font-weight: 750;
+}
+
+footer p {
+    color: #d5e1d8;
+}
+
+footer .copyright {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 18px;
+    margin-top: 20px;
+    font-size: 0.85rem;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .navbar-nav {
+        gap: 3px;
+        padding-top: 12px;
     }
 
-    .hero {
-        min-height: 250px;
-        padding: 40px 16px;
+    .hero,
+    .hero-overlay {
+        min-height: 440px;
     }
 
-    .hero h2 {
-        font-size: 1.8rem;
+    .hero-overlay {
+        padding: 65px 15px;
     }
 
-    #trailForm {
-        padding: 16px;
+    .hero h1 {
+        font-size: 2.35rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .welcome-section {
+        padding: 55px 18px 35px;
+    }
+
+    .welcome-section h2,
+    .section-heading h2 {
+        font-size: 1.75rem;
+    }
+
+    .trails-section {
+        padding-bottom: 55px;
+    }
+
+    .trail-card img {
+        height: 210px;
+    }
+
+    .trail-card p {
+        min-height: auto;
+    }
+
+    .enquiry-section,
+    .map-section {
+        padding: 45px 12px;
+    }
+
+    .enquiry-card {
+        padding: 20px;
+    }
+
+    fieldset {
+        padding: 15px;
+    }
+
+    .map-card,
+    .weather-card {
+        padding: 15px;
+    }
+
+    #trail-map {
+        height: 320px;
+    }
+
+    .faq-section {
+        padding: 55px 12px;
+    }
+
+    .faq-video-section {
+        margin-top: 25px;
+    }
+
+    .faq-video-section h3 {
+        font-size: 1.2rem;
+    }
+
+    .faq-video-wrapper {
+        border-radius: 10px;
+    }
+}
+
+/* Tablet */
+@media (min-width: 577px) and (max-width: 991px) {
+    .hero,
+    .hero-overlay {
+        min-height: 480px;
+    }
+
+    .enquiry-card {
+        padding: 30px;
     }
 }
